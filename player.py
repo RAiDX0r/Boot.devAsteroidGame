@@ -21,16 +21,30 @@ class Player(CircleShape):
     pass
 
   def rotate(self, DeltaTime):
-    return PLAYER_TURN_SPEED * DeltaTime
+    self.rotation += PLAYER_TURN_SPEED * DeltaTime
+    pass
     
   def update(self, dt: float) -> None:
     keys = pygame.key.get_pressed()
 
     if keys[pygame.K_a]:
-      self.rotation = self.rotate(dt)
+      self.rotate(-dt)
 
     if keys[pygame.K_d]:
-      self.rotation = self.rotate(-dt)
+      self.rotate(dt)
 
-    return None
+    if keys[pygame.K_w]:
+      self.move(dt)
+
+    if keys[pygame.K_s]:
+      self.move(-dt)
+
+    pass
+
+  def move(self, DeltaTime):
+    unit_vector = pygame.Vector2(0, 1)
+    rotated_vector = unit_vector.rotate(self.rotation)
+    rotated_with_speed_vector = rotated_vector * PLAYER_SPEED * DeltaTime
+    self.position += rotated_with_speed_vector    
+    pass
   pass
