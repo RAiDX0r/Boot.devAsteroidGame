@@ -18,11 +18,9 @@ class Player(CircleShape):
   
   def draw(self, Screen: pygame.Surface) -> None:
     pygame.draw.polygon(Screen, "white", self.triangle(), LINE_WIDTH)
-    pass
 
   def rotate(self, DeltaTime):
     self.rotation += PLAYER_TURN_SPEED * DeltaTime
-    pass
     
   def update(self, dt: float) -> None:
     keys = pygame.key.get_pressed()
@@ -38,8 +36,6 @@ class Player(CircleShape):
 
     if keys[pygame.K_s]:
       self.move(-dt)
-
-    pass
 
   def move(self, DeltaTime):
     unit_vector = pygame.Vector2(0, 1)

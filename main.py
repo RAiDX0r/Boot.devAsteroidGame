@@ -1,7 +1,9 @@
-import pygame
+import pygame, sys
 from constants import SCREEN_HEIGHT, SCREEN_WIDTH
-from logger import log_state
+from logger import log_state, log_event
 from player import Player
+from asteroid import Asteroid
+from asteroidfield import AsteroidField
 
 def main():
   print("Starting Asteroids with pygame version: " + pygame.version.ver)
@@ -12,8 +14,21 @@ def main():
   screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
   GameClock = pygame.time.Clock()
   dt = 0.0
-  PlayerObject = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+  PlayerObject = None
+  FieldOfAsteroids = None
+  updatable = pygame.sprite.Group()
+  drawable = pygame.sprite.Group()
+  asteroids = pygame.sprite.Group()
 
+  # Must be before Player & Asteroid objects are instantiated
+  Player.containers = (updatable, drawable)
+  Asteroid.containers = (asteroids, updatable, drawable)
+  AsteroidField.containers = (updatable)
+  
+  PlayerObject = Player(SCREEN_WIDTH / 2, SCREEN_HEIGHT / 2)
+  FieldOfAsteroids = AsteroidField()
+
+  # Game Loop
   while True:
     log_state()
     
@@ -22,8 +37,17 @@ def main():
         return
 
     screen.fill("black")
-    PlayerObject.update(dt)
-    PlayerObject.draw(screen)
+    updatable.update(dt)
+
+    for Rock in asteroids:
+      if PlayerObject.collides_with(Rock):
+        log_event("player_hit")
+        print("Game over!")
+        sys.exit()
+
+    for DrawableObject in drawable:
+      DrawableObject.draw(screen)
+
     pygame.display.flip()
 
     dt = GameClock.tick(60) / 1000
