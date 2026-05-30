@@ -42,11 +42,18 @@ def main():
     screen.fill("black")
     updatable.update(dt)
 
+    # Check player & shot collision
     for Rock in asteroids:
-      if PlayerObject.collides_with(Rock):
+      if PlayerObject.collides_with(Rock) == True:
         log_event("player_hit")
         print("Game over!")
         sys.exit()
+      
+      for Bullet in shots:
+        if Bullet.collides_with(Rock) == True:
+          log_event("asteroid_shot")
+          Bullet.kill()
+          Rock.split()
 
     for DrawableObject in drawable:
       DrawableObject.draw(screen)
